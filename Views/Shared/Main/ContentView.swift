@@ -51,6 +51,12 @@ struct ContentView: View {
                 .tag(4)
         }
         .tint(Color.aquaPrimary)
+        // ContentView chỉ tồn tại cho vai người dân, nên đây là đúng chỗ để bật
+        // canh lũ: cứu hộ và quản trị có màn giám sát riêng của họ.
+        .task {
+            FloodWatchService.shared.start(locationService: locationService)
+            RescueWatchService.shared.start(locationService: locationService)
+        }
     }
 }
 

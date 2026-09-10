@@ -312,6 +312,98 @@ enum AppStrings {
             .english: "Please sign in with a Citizen or Rescuer account. Admin access is available on the web platform only.",
             .vietnamese: "Vui lòng đăng nhập với tài khoản Citizen hoặc Rescuer. Quản trị viên chỉ sử dụng trên nền tảng web.",
         ],
+
+        // MARK: Flood alarm (citizen home) — khớp `floodAlert.*` bên web
+        "Area flood alert": [
+            .english: "Area flood alert", .vietnamese: "Cảnh báo ngập khu vực",
+        ],
+        "Readings from rescue team sensors": [
+            .english: "Readings from rescue team sensors",
+            .vietnamese: "Số đo từ cảm biến của đội cứu hộ",
+        ],
+        "updated": [.english: "updated", .vietnamese: "cập nhật"],
+        "away from you": [.english: "{d} away", .vietnamese: "cách bạn {d}"],
+        "never": [.english: "never", .vietnamese: "chưa có"],
+        "just now": [.english: "just now", .vietnamese: "vừa xong"],
+        "minutes ago": [.english: "min ago", .vietnamese: "phút trước"],
+        "hours ago": [.english: "hr ago", .vietnamese: "giờ trước"],
+        "days ago": [.english: "days ago", .vietnamese: "ngày trước"],
+        "Alarm sound": [.english: "Alarm sound", .vietnamese: "Âm thanh cảnh báo"],
+        "Alarm sound is off": [
+            .english: "Sound is off — tap to turn the alarm on",
+            .vietnamese: "Âm thanh đang tắt — bấm để bật còi cảnh báo",
+        ],
+        "Alarm silenced this time": [
+            .english: "Silenced for now — tap to turn it back on",
+            .vietnamese: "Đã tắt tiếng đợt này — bấm để bật lại",
+        ],
+
+        "Flood status: safe": [.english: "Safe", .vietnamese: "An toàn"],
+        "Flood status: minor": [.english: "Minor flooding", .vietnamese: "Ngập ít"],
+        "Flood status: major": [.english: "Major flooding", .vietnamese: "Ngập nhiều"],
+        "Flood status: danger": [.english: "Dangerous", .vietnamese: "Nguy hiểm"],
+        "Flood status: unknown": [.english: "Unknown", .vietnamese: "Chưa rõ"],
+
+        "Flood advice: safe": [
+            .english: "No sign of flooding at the measuring points near you.",
+            .vietnamese: "Chưa có dấu hiệu ngập tại các điểm đo gần bạn.",
+        ],
+        "Flood advice: minor": [
+            .english: "Water is starting to rise. Keep watching and move belongings off the floor.",
+            .vietnamese: "Nước bắt đầu dâng. Theo dõi thêm và đừng để đồ đạc sát sàn nhà.",
+        ],
+        "Flood advice: major": [
+            .english: "Water is rising fast. Move things up high, cut power to low areas, stay off the roads.",
+            .vietnamese: "Nước đang lên cao. Kê đồ lên chỗ cao, ngắt điện khu vực thấp, hạn chế ra đường.",
+        ],
+        "Flood advice: danger": [
+            .english: "Very dangerous. Move to high ground now and request rescue if you need help.",
+            .vietnamese: "Rất nguy hiểm. Di chuyển tới chỗ cao ngay, gửi yêu cầu cứu hộ nếu cần trợ giúp.",
+        ],
+        "Flood advice: unknown": [
+            .english: "Sensors are offline — no fresh data to assess the situation.",
+            .vietnamese: "Cảm biến đang mất kết nối, chưa có số liệu mới để đánh giá.",
+        ],
+
+        // Thông báo đẩy khi nước vượt ngưỡng. `%@` = tên điểm đo, `%d` = phần trăm.
+        "Flood alarm title": [
+            .english: "⚠️ Flood alarm", .vietnamese: "⚠️ Cảnh báo ngập",
+        ],
+        "Flood alarm body": [
+            .english: "%@ is reading %d%% water level. Move to high ground and stay alert.",
+            .vietnamese: "%@ đo được mực nước %d%%. Di chuyển lên chỗ cao và theo dõi tình hình.",
+        ],
+        // MARK: Rescue live activity (màn khoá)
+        "Rescuer": [.english: "Rescuer", .vietnamese: "Đội cứu hộ"],
+        "Rescue stage: waiting": [
+            .english: "Rescue request accepted",
+            .vietnamese: "Đã nhận yêu cầu cứu hộ",
+        ],
+        "Rescue stage: on the way": [
+            .english: "Rescuer on the way",
+            .vietnamese: "Cứu hộ đang đến",
+        ],
+        "Rescue stage: arrived": [
+            .english: "Rescuer has arrived",
+            .vietnamese: "Cứu hộ đã tới nơi",
+        ],
+        "Rescue detail: waiting": [
+            .english: "Waiting for the team to share their location",
+            .vietnamese: "Đang chờ đội cứu hộ chia sẻ vị trí",
+        ],
+        "Rescue detail: on the way": [
+            .english: "Stay where you are and keep your phone close",
+            .vietnamese: "Ở nguyên vị trí và giữ máy bên người",
+        ],
+        "Rescue detail: arrived": [
+            .english: "The team is right next to you",
+            .vietnamese: "Đội cứu hộ đang ở ngay gần bạn",
+        ],
+
+        "Flood alarm body no percent": [
+            .english: "%@ has crossed the flood warning level. Stay alert.",
+            .vietnamese: "%@ đã vượt ngưỡng cảnh báo ngập. Hãy theo dõi tình hình.",
+        ],
     ]
 }
 

@@ -1,5 +1,6 @@
 import SwiftUI
 import FirebaseCore
+import UserNotifications
 
 // MARK: - AppDelegate Adapter for SwiftUI
 class AppDelegate: NSObject, UIApplicationDelegate {
@@ -8,8 +9,22 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         FirebaseApp.configure()
+        UNUserNotificationCenter.current().delegate = self
         print("AquaGuard Configured (JWT Backend + Firebase)")
         return true
+    }
+}
+
+// MARK: - Notifications in the foreground
+//
+// Mặc định iOS nuốt thông báo khi app đang mở. Với cảnh báo lũ thì không được:
+// người dùng đang xem bản đồ mà nước dâng thì vẫn phải thấy banner.
+extension AppDelegate: UNUserNotificationCenterDelegate {
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification
+    ) async -> UNNotificationPresentationOptions {
+        [.banner, .list, .sound]
     }
 }
 
@@ -67,6 +82,18 @@ struct AquaGuardApp: App {
                     WebSocketService.shared.connect()
                 } else {
                     WebSocketService.shared.disconnect()
+                    // Đăng xuất rồi mà còi vẫn hú thì vừa vô lý vừa tốn pin.
+                    FloodWatchService.shared.stop()
+                    RescueWatchService.shared.stop()
+                }
+            }
+            .onChange(of: appState.currentRole) { _, role in
+                // Canh lũ là tính năng của vai người dân. Đổi vai (hoặc đăng
+                // nhập lại bằng tài khoản cứu hộ) thì tắt; ContentView sẽ tự
+                // bật lại khi quay về vai người dân.
+                if role != .citizen {
+                    FloodWatchService.shared.stop()
+                    RescueWatchService.shared.stop()
                 }
             }
             .onChange(of: scenePhase) { _, phase in

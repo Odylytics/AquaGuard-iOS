@@ -135,6 +135,7 @@
 		BB6CEF662FF7BF1F00B51200 /* Exceptions for "Models" folder in "CallWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				AquaGuardActivityAttributes.swift,
 				CallActivityAttributes.swift,
 			);
 			target = BB6CEF4B2FF7BE3000B51200 /* CallWidgetExtension */;

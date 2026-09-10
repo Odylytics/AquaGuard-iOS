@@ -16,6 +16,8 @@ struct HomeView: View {
     let locationService: LocationService
     @StateObject var viewModel: HomeViewModel
     @StateObject var notificationsVM = NotificationsViewModel()
+    /// Quyết định trang chủ hiện thẻ thời tiết hay thẻ cảnh báo ngập.
+    @ObservedObject private var floodWatch = FloodWatchService.shared
     @EnvironmentObject var languageManager: LanguageManager
     @State private var showLogoutAlert = false
 
@@ -100,17 +102,33 @@ struct HomeView: View {
                     }
                     .padding(.horizontal)
 
-                    // Risk Status Card
-                    StatusCard(
-                        location: viewModel.currentRiskLocation,
-                        level: viewModel.currentRiskLevel,
-                        summary: viewModel.weatherSummary,
-                        metrics: viewModel.weatherMetrics,
-                        actionLine: viewModel.statusActionLine,
-                        isLoading: viewModel.isLoadingWeather,
-                        hasError: viewModel.weatherError != nil
-                    )
-                    .padding(.horizontal)
+                    // Một thẻ trạng thái duy nhất, không phải hai.
+                    //
+                    // Nước còn an toàn → thẻ thời tiết, vì dự báo là thứ có ích
+                    // nhất lúc chưa có chuyện gì. Cảm biến đo được nước thật →
+                    // thẻ cảnh báo chiếm chỗ luôn: số đo ngoài kia lúc này quan
+                    // trọng hơn dự báo, và xếp hai thẻ cảnh báo cạnh nhau chỉ
+                    // làm loãng cái đang thực sự cần đọc.
+                    Group {
+                        if floodWatch.showsFloodCard {
+                            FloodAlarmCard()
+                                .padding(.horizontal)
+                                .transition(.opacity.combined(with: .move(edge: .top)))
+                        } else {
+                            StatusCard(
+                                location: viewModel.currentRiskLocation,
+                                level: viewModel.currentRiskLevel,
+                                summary: viewModel.weatherSummary,
+                                metrics: viewModel.weatherMetrics,
+                                actionLine: viewModel.statusActionLine,
+                                isLoading: viewModel.isLoadingWeather,
+                                hasError: viewModel.weatherError != nil
+                            )
+                            .padding(.horizontal)
+                            .transition(.opacity)
+                        }
+                    }
+                    .animation(.easeInOut(duration: 0.3), value: floodWatch.showsFloodCard)
 
                     // --- QUICK ACTIONS (PHẦN CHỈNH SỬA CHÍNH) ---
                     VStack(alignment: .leading) {
@@ -252,6 +270,7 @@ struct HomeView: View {
             }
             .refreshable {
                 notificationsVM.fetch()
+                FloodWatchService.shared.poll()
                 await viewModel.refreshWeatherRisk(forceRefresh: true)
             }
             .background(Color.aquaBackground)
