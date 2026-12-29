@@ -31,7 +31,10 @@ final class CallLiveActivityManager {
             return
         }
 
-        let attributes = CallActivityAttributes(peerName: peerName)
+        let attributes = CallActivityAttributes(
+            peerName: peerName,
+            languageCode: LanguageManager.shared.current.rawValue
+        )
         let state = CallActivityAttributes.ContentState(startedAt: Date())
         do {
             activity = try Activity.request(

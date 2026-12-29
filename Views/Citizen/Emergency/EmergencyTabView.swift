@@ -145,7 +145,7 @@ struct EmergencyTabView: View {
             .alert(languageManager.localize("Error"), isPresented: $viewModel.showErrorAlert) {
                 Button(languageManager.localize("OK"), role: .cancel) {}
             } message: {
-                Text(viewModel.errorMessage)
+                Text(languageManager.localize(viewModel.errorMessage))
             }
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
@@ -548,7 +548,7 @@ struct EmergencyTabView: View {
                             .foregroundColor(.secondary)
                         Text(
                             languageManager.localize(
-                                "Use Quick SOS or send a detailed request to get help")
+                                "Use Quick SOS to get help")
                         )
                         .font(.caption)
                         .foregroundColor(.secondary.opacity(0.7))

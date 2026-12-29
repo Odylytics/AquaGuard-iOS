@@ -56,7 +56,7 @@ struct HomeView: View {
                                 .foregroundColor(.gray)
                             Text(
                                 TokenManager.shared.currentUser?.displayName
-                                    ?? languageManager.localize("Responder Alpha")
+                                    ?? languageManager.localize("AquaGuard user")
                             )
                             .font(.title2)
                             .fontWeight(.bold)
@@ -398,7 +398,7 @@ struct StatusCard: View {
                             .fontWeight(.heavy)
 
                         if !summary.isEmpty {
-                            Text(summary)
+                            Text(summary.components(separatedBy: " · ").map { $0.localized }.joined(separator: " · "))
                                 .font(.subheadline)
                                 .opacity(0.95)
                                 .lineLimit(2)

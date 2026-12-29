@@ -78,9 +78,7 @@ class AuthenticationViewModel: ObservableObject {
 
                 if authData.user.userRole == .admin {
                     isLoading = false
-                    showError(
-                        "Vui lòng đăng nhập với tài khoản Citizen hoặc Rescuer. Quản trị viên chỉ dùng trên web."
-                    )
+                    showError("Admin Web Only Message")
                     return
                 }
 

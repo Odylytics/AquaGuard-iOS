@@ -154,11 +154,11 @@ struct RescuerRequestsView: View {
                 .foregroundColor(.aquaPrimary)
 
             VStack(alignment: .leading, spacing: 1) {
-                Text("Rescue Requests")
+                Text(languageManager.localize("Rescue Requests"))
                     .font(.headline)
                     .foregroundColor(.aquaNavy)
                 if let teamName = viewModel.teamName {
-                    Text("Team: \(teamName)")
+                    Text("\(languageManager.localize("Team")): \(teamName)")
                         .font(.caption2)
                         .foregroundColor(.aquaSubtitle)
                 }
@@ -173,10 +173,10 @@ struct RescuerRequestsView: View {
     private var tabFilter: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                filterPill(label: "Pending", count: pendingRequests.count, tag: 1, color: .orange)
-                filterPill(label: "In Progress", count: inProgressRequests.count, tag: 2, color: .aquaPrimary)
-                filterPill(label: "Resolved", count: resolvedRequests.count, tag: 3, color: .green)
-                filterPill(label: "All", count: allRequests.count, tag: 0, color: .aquaNavy)
+                filterPill(label: languageManager.localize("Pending"), count: pendingRequests.count, tag: 1, color: .orange)
+                filterPill(label: languageManager.localize("In Progress"), count: inProgressRequests.count, tag: 2, color: .aquaPrimary)
+                filterPill(label: languageManager.localize("Completed"), count: resolvedRequests.count, tag: 3, color: .green)
+                filterPill(label: languageManager.localize("All"), count: allRequests.count, tag: 0, color: .aquaNavy)
             }
             .padding(.horizontal, 16)
         }
@@ -261,7 +261,7 @@ struct RescuerRequestsView: View {
             if request.status == "pending" {
                 Button(action: {
                     viewModel.acceptRequest(request)
-                    showToast("Đã nhận nhiệm vụ ✓")
+                    showToast(languageManager.localize("Mission accepted ✓"))
                 }) {
                     HStack(spacing: 6) {
                         if viewModel.isActioning {
@@ -269,7 +269,7 @@ struct RescuerRequestsView: View {
                         } else {
                             Image(systemName: "checkmark")
                                 .font(.system(size: 11, weight: .bold))
-                            Text("Accept")
+                            Text(languageManager.localize("Accept"))
                                 .font(.caption)
                                 .fontWeight(.bold)
                         }
@@ -285,16 +285,16 @@ struct RescuerRequestsView: View {
 
             if request.status == "in_progress" || request.status == "assigned" {
                 HStack(spacing: 8) {
-                    compactActionButton(icon: "location.fill", label: "Tracking", color: .white, bg: Color.aquaPrimary) {
+                    compactActionButton(icon: "location.fill", label: languageManager.localize("Track"), color: .white, bg: Color.aquaPrimary) {
                         activeSheet = .tracking(request)
                     }
-                    compactActionButton(icon: "checkmark.circle.fill", label: "Complete", color: .white, bg: Color.green.opacity(0.85)) {
+                    compactActionButton(icon: "checkmark.circle.fill", label: languageManager.localize("Complete"), color: .white, bg: Color.green.opacity(0.85)) {
                         viewModel.completeRequest(request)
-                        showToast("Hoàn thành ✓")
+                        showToast(languageManager.localize("Mission completed ✓"))
                     }
-                    compactActionButton(icon: "xmark", label: "Cancel", color: .aquaSubtitle, bg: Color.aquaInputBg, bordered: true) {
+                    compactActionButton(icon: "xmark", label: languageManager.localize("Cancel"), color: .aquaSubtitle, bg: Color.aquaInputBg, bordered: true) {
                         viewModel.cancelRequest(request)
-                        showToast("Đã huỷ nhiệm vụ")
+                        showToast(languageManager.localize("Mission cancelled"))
                     }
                 }
             }
@@ -345,7 +345,7 @@ struct RescuerRequestsView: View {
                         SosStatusBadge(request: request)
                     }
 
-                    Text(request.createdAt)
+                    Text(request.relativeTimeString)
                         .font(.caption)
                         .foregroundColor(.aquaSubtitle)
 
@@ -366,7 +366,7 @@ struct RescuerRequestsView: View {
                         Image(systemName: "person.circle.fill")
                             .font(.system(size: 16))
                             .foregroundColor(.green)
-                        Text("Assigned to: \(request.assignedName ?? "Unassigned")")
+                        Text("\(languageManager.localize("Assigned to")): \(request.assignedName ?? languageManager.localize("No one yet"))")
                             .font(.subheadline)
                             .foregroundColor(request.assignedName != nil ? .aquaNavy : .aquaSubtitle)
                     }
@@ -397,12 +397,12 @@ struct RescuerRequestsView: View {
                         Button(action: {
                             viewModel.acceptRequest(request)
                             activeSheet = nil
-                            showToast("Đã nhận nhiệm vụ ✓")
+                            showToast(languageManager.localize("Mission accepted ✓"))
                         }) {
                             HStack(spacing: 8) {
                                 Image(systemName: "checkmark")
                                     .font(.system(size: 14, weight: .bold))
-                                Text("Accept")
+                                Text(languageManager.localize("Accept"))
                                     .font(.subheadline)
                                     .fontWeight(.bold)
                             }
@@ -426,7 +426,7 @@ struct RescuerRequestsView: View {
                                 HStack(spacing: 6) {
                                     Image(systemName: "location.fill")
                                         .font(.system(size: 13))
-                                    Text("Tracking")
+                                    Text(languageManager.localize("Track"))
                                         .font(.subheadline)
                                         .fontWeight(.bold)
                                 }
@@ -441,12 +441,12 @@ struct RescuerRequestsView: View {
                                 Button(action: {
                                     viewModel.completeRequest(request)
                                     activeSheet = nil
-                                    showToast("Hoàn thành ✓")
+                                    showToast(languageManager.localize("Mission completed ✓"))
                                 }) {
                                     HStack(spacing: 5) {
                                         Image(systemName: "checkmark.circle.fill")
                                             .font(.system(size: 12))
-                                        Text("Complete")
+                                        Text(languageManager.localize("Complete"))
                                             .font(.caption)
                                             .fontWeight(.bold)
                                     }
@@ -461,12 +461,12 @@ struct RescuerRequestsView: View {
                                 Button(action: {
                                     viewModel.cancelRequest(request)
                                     activeSheet = nil
-                                    showToast("Đã huỷ nhiệm vụ")
+                                    showToast(languageManager.localize("Mission cancelled"))
                                 }) {
                                     HStack(spacing: 5) {
                                         Image(systemName: "xmark")
                                             .font(.system(size: 10, weight: .semibold))
-                                        Text("Cancel")
+                                        Text(languageManager.localize("Cancel mission"))
                                             .font(.caption)
                                             .fontWeight(.bold)
                                     }
@@ -488,7 +488,7 @@ struct RescuerRequestsView: View {
                 .padding(20)
             }
             .background(Color.aquaBackground)
-            .navigationTitle("Request Detail")
+            .navigationTitle(languageManager.localize("Request Details"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -508,7 +508,7 @@ struct RescuerRequestsView: View {
             Image(systemName: "checkmark.seal.fill")
                 .font(.system(size: 44))
                 .foregroundColor(.aquaSubtitle.opacity(0.3))
-            Text("Không có yêu cầu nào")
+            Text(languageManager.localize("No requests"))
                 .font(.subheadline)
                 .fontWeight(.medium)
                 .foregroundColor(.aquaSubtitle)

@@ -136,11 +136,11 @@ class MapViewModel: ObservableObject {
                             avatarInitial: initial,
                             avatarColor: colors[hash % colors.count],
                             status: safetyStatus,
-                            location: m.address.isEmpty ? "Chưa cập nhật" : m.address,
+                            location: m.address.isEmpty ? "Not updated yet".localized : m.address,
                             latitude: m.latitude ?? 0,
                             longitude: m.longitude ?? 0,
                             lastSeen: Date(),
-                            relationship: m.relation.isEmpty ? "Gia đình" : m.relation
+                            relationship: m.relation.isEmpty ? "Family".localized : m.relation
                         )
                     }
                 }

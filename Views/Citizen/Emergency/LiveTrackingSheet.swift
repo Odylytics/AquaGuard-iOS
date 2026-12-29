@@ -78,11 +78,11 @@ struct LiveTrackingSheet: View {
     }
 
     private var etaText: String {
-        if isArrived { return "0 min" }
+        if isArrived { return "0 \(languageManager.localize("min"))" }
         guard let route = route else { return "" }
         let minutes = Int(route.expectedTravelTime / 60)
-        if minutes < 1 { return "<1 min" }
-        return "~\(minutes) min"
+        if minutes < 1 { return "<1 \(languageManager.localize("min"))" }
+        return "~\(minutes) \(languageManager.localize("min"))"
     }
 
     init(request: EmergencyRequest) {
@@ -109,7 +109,7 @@ struct LiveTrackingSheet: View {
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: "phone.fill")
-                Text("Gọi người cứu hộ")
+                Text(languageManager.localize("Call rescuer"))
                     .fontWeight(.semibold)
             }
             .frame(maxWidth: .infinity)
@@ -346,7 +346,7 @@ struct LiveTrackingSheet: View {
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(request.status.displayName)
+                Text(languageManager.localize(request.status.displayName))
                     .font(.headline)
                     .foregroundColor(.aquaNavy)
 
@@ -364,6 +364,14 @@ struct LiveTrackingSheet: View {
                             .font(.caption)
                             .foregroundColor(.aquaPrimary)
                     }
+                } else if request.status == .assigned {
+                    Text(languageManager.localize("A rescue team has been assigned"))
+                        .font(.caption)
+                        .foregroundColor(.aquaPrimary)
+                } else if request.status == .cancelled {
+                    Text(languageManager.localize("This request was cancelled"))
+                        .font(.caption)
+                        .foregroundColor(.aquaSubtitle)
                 } else {
                     Text(languageManager.localize("This request has been resolved"))
                         .font(.caption)
@@ -377,7 +385,7 @@ struct LiveTrackingSheet: View {
             HStack(spacing: 4) {
                 Image(systemName: request.status.icon)
                     .font(.caption2)
-                Text(request.status.displayName)
+                Text(languageManager.localize(request.status.displayName))
                     .font(.caption)
                     .fontWeight(.medium)
             }
@@ -441,7 +449,7 @@ struct LiveTrackingSheet: View {
                     Spacer()
 
                     VStack(alignment: .trailing, spacing: 2) {
-                        Text("ETA")
+                        Text(languageManager.localize("ETA"))
                             .font(.system(size: 8, weight: .medium))
                             .foregroundColor(.aquaSubtitle)
                         Text(etaText)

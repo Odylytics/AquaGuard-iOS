@@ -30,8 +30,8 @@ enum APIError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidURL:            return "Invalid URL"
-        case .noToken:               return "Not authenticated"
+        case .invalidURL:            return "Something went wrong. Please try again."
+        case .noToken:               return "Please sign in to continue."
         case .unauthorized:          return "Session expired. Please sign in again."
         case .forbidden(let msg):    return msg
         case .badRequest(let msg):   return msg
@@ -39,8 +39,8 @@ enum APIError: LocalizedError {
         case .notFound(let msg):     return msg
         case .rateLimited(let msg):  return msg
         case .serverError(let msg):  return msg
-        case .decodingError(let e):  return "Data error: \(e.localizedDescription)"
-        case .networkError(let e):   return "Network error: \(e.localizedDescription)"
+        case .decodingError:         return "Something went wrong. Please try again."
+        case .networkError:          return "Can't reach the server. Check your connection and try again."
         }
     }
 }
@@ -180,7 +180,7 @@ class APIService {
         )
 
         guard response.success, let data = response.data else {
-            throw APIError.badRequest(response.message ?? "Unknown error")
+            throw APIError.badRequest(response.message ?? "Something went wrong. Please try again.")
         }
 
         return data
@@ -222,7 +222,7 @@ class APIService {
         let response: APIResponse<T> = try await executeRawRequest(request)
 
         guard response.success, let data = response.data else {
-            throw APIError.badRequest(response.message ?? "Unknown error")
+            throw APIError.badRequest(response.message ?? "Something went wrong. Please try again.")
         }
 
         return data
@@ -292,7 +292,7 @@ class APIService {
            let message = json["message"] as? String {
             return message
         }
-        return "Server error"
+        return "Something went wrong. Please try again."
     }
 }
 

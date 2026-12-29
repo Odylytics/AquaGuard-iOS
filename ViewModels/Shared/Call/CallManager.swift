@@ -127,7 +127,7 @@ final class CallManager: ObservableObject {
             }
             endReason = nil
             callInfo = CallInfo(requestId: requestId,
-                                peerName: fromName.isEmpty ? "Người gọi" : fromName,
+                                peerName: fromName.isEmpty ? "Caller".localized : fromName,
                                 isCaller: false,
                                 media: media)
             activeRequestId = requestId

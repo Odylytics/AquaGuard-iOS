@@ -20,4 +20,7 @@ struct CallActivityAttributes: ActivityAttributes {
 
     /// Who we're talking to (fixed for the life of the activity).
     var peerName: String
+
+    /// "en" or "vi" — the widget can't read the app's language setting.
+    var languageCode: String
 }

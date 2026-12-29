@@ -52,11 +52,11 @@ class FamilyViewModel: ObservableObject {
                             avatarInitial: initial,
                             avatarColor: color,
                             status: safetyStatus,
-                            location: m.address.isEmpty ? "Chưa cập nhật" : m.address,
+                            location: m.address.isEmpty ? "Not updated yet".localized : m.address,
                             latitude: m.latitude ?? 0,
                             longitude: m.longitude ?? 0,
                             lastSeen: Self.parseDate(m.locationUpdatedAt) ?? Date(),
-                            relationship: m.relation.isEmpty ? "Gia đình" : m.relation
+                            relationship: m.relation.isEmpty ? "Family".localized : m.relation
                         )
                     }
                     print("[FamilyVM] Loaded \(self.familyMembers.count) members")
@@ -93,7 +93,7 @@ class FamilyViewModel: ObservableObject {
         guard TokenManager.shared.isAuthenticated else { return }
         guard phone.count >= 9 else {
             searchResult = nil
-            searchError = "Số điện thoại quá ngắn"
+            searchError = "Phone number is too short"
             return
         }
 
@@ -108,8 +108,11 @@ class FamilyViewModel: ObservableObject {
                     self.searchResult = result
                 } else {
                     self.searchResult = nil
-                    self.searchError = response.message ?? "Không tìm thấy người dùng"
+                    self.searchError = response.message ?? "No user found"
                 }
+                self.isSearching = false
+            } catch APIError.notFound(_) {
+                self.searchError = "No user found"
                 self.isSearching = false
             } catch {
                 self.searchError = error.localizedDescription

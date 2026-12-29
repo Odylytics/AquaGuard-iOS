@@ -188,7 +188,8 @@ class EmergencyViewModel: ObservableObject {
                         self.resolvedAddress = fullParts.joined(separator: ", ")
                     }
                 } else {
-                    self.resolvedAddress = "Unable to resolve address"
+                    // This text is also sent to rescuers as the SOS location.
+                    self.resolvedAddress = self.gpsString
                 }
             }
         }

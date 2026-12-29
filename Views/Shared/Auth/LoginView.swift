@@ -177,7 +177,7 @@ struct LoginView: View {
         .alert(isPresented: $viewModel.showAlert) {
             Alert(
                 title: Text(languageManager.localize("Error")),
-                message: Text(viewModel.alertMessage),
+                message: Text(languageManager.localize(viewModel.alertMessage)),
                 dismissButton: .default(Text(languageManager.localize("OK")))
             )
         }

@@ -37,10 +37,10 @@ struct RescuerTeamView: View {
 
                 // 3 tabs
                 Picker("", selection: $selectedTab) {
-                    Text("Đội của tôi").tag(0)
-                    Text("Danh bạ").tag(1)
+                    Text(languageManager.localize("My Team")).tag(0)
+                    Text(languageManager.localize("Directory")).tag(1)
                     HStack {
-                        Text("Lời mời")
+                        Text(languageManager.localize("Invites"))
                         if !viewModel.receivedInvites.isEmpty {
                             Text("(\(viewModel.receivedInvites.count))")
                         }
@@ -93,14 +93,14 @@ struct RescuerTeamView: View {
             }
             .onChange(of: viewModel.successMessage) { msg in
                 if let msg = msg {
-                    showToast(msg)
+                    showToast(languageManager.localize(msg))
                     viewModel.successMessage = nil
                     showEditGroup = false
                 }
             }
             .onChange(of: viewModel.errorMessage) { msg in
                 if let msg = msg {
-                    showToast("❌ \(msg)")
+                    showToast("❌ \(languageManager.localize(msg))")
                     viewModel.errorMessage = nil
                 }
             }
@@ -144,18 +144,18 @@ struct RescuerTeamView: View {
                 .font(.system(size: 40))
                 .foregroundColor(.aquaSubtitle.opacity(0.4))
 
-            Text("Bạn chưa có đội cứu hộ")
+            Text(languageManager.localize("You don't have a rescue team yet"))
                 .font(.headline)
                 .foregroundColor(.aquaNavy)
 
             VStack(spacing: 12) {
-                TextField("Tên đội cứu hộ", text: $newTeamName)
+                TextField(languageManager.localize("Team name"), text: $newTeamName)
                     .padding(14)
                     .background(Color.aquaInputBg)
                     .cornerRadius(12)
                     .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.aquaInputBorder, lineWidth: 1))
 
-                TextField("Mô tả (tùy chọn)", text: $newTeamDesc)
+                TextField(languageManager.localize("Description (optional)"), text: $newTeamDesc)
                     .padding(14)
                     .background(Color.aquaInputBg)
                     .cornerRadius(12)
@@ -172,7 +172,7 @@ struct RescuerTeamView: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
                     } else {
-                        Text("Tạo đội")
+                        Text(languageManager.localize("Create Team"))
                             .font(.subheadline)
                             .fontWeight(.bold)
                             .foregroundColor(.white)
@@ -222,13 +222,7 @@ struct RescuerTeamView: View {
                 Spacer()
 
                 // My role badge
-                Text({
-                    switch viewModel.myRole {
-                    case "leader": return "Đội trưởng"
-                    case "co_leader": return "Phó đội"
-                    default: return "Thành viên"
-                    }
-                }())
+                Text(roleLabel(viewModel.myRole))
                 .font(.system(size: 10, weight: .bold))
                 .foregroundColor({
                     switch viewModel.myRole {
@@ -251,9 +245,9 @@ struct RescuerTeamView: View {
 
             // Slim summary line — replaces the old 3-box stats row
             HStack(spacing: 14) {
-                summaryItem(icon: "person.2.fill", text: "\(viewModel.members.count) thành viên")
+                summaryItem(icon: "person.2.fill", text: "\(viewModel.members.count) \(languageManager.localize("members"))")
                 if !viewModel.pendingOutgoingInvites.isEmpty {
-                    summaryItem(icon: "envelope.fill", text: "\(viewModel.pendingOutgoingInvites.count) lời mời chờ", color: .orange)
+                    summaryItem(icon: "envelope.fill", text: "\(viewModel.pendingOutgoingInvites.count) \(languageManager.localize("invites pending"))", color: .orange)
                 }
             }
 
@@ -263,7 +257,7 @@ struct RescuerTeamView: View {
                     Button(action: {
                         viewModel.disbandGroup()
                     }) {
-                        Text("Giải tán")
+                        Text(languageManager.localize("Disband team"))
                             .font(.caption)
                             .fontWeight(.semibold)
                             .foregroundColor(.red)
@@ -274,7 +268,7 @@ struct RescuerTeamView: View {
                 Button(action: {
                     viewModel.leaveGroup()
                 }) {
-                    Text("Rời nhóm")
+                    Text(languageManager.localize("Leave team"))
                         .font(.caption)
                         .fontWeight(.semibold)
                         .foregroundColor(.red)
@@ -294,13 +288,13 @@ struct RescuerTeamView: View {
     private var editGroupSheet: some View {
         NavigationStack {
             VStack(spacing: 16) {
-                TextField("Tên đội cứu hộ", text: $editGroupName)
+                TextField(languageManager.localize("Team name"), text: $editGroupName)
                     .padding(14)
                     .background(Color.aquaInputBg)
                     .cornerRadius(12)
                     .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.aquaInputBorder, lineWidth: 1))
 
-                TextField("Mô tả (tùy chọn)", text: $editGroupDesc)
+                TextField(languageManager.localize("Description (optional)"), text: $editGroupDesc)
                     .padding(14)
                     .background(Color.aquaInputBg)
                     .cornerRadius(12)
@@ -314,7 +308,7 @@ struct RescuerTeamView: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
                     } else {
-                        Text("Lưu")
+                        Text(languageManager.localize("Save"))
                             .font(.subheadline)
                             .fontWeight(.bold)
                             .foregroundColor(.white)
@@ -330,7 +324,7 @@ struct RescuerTeamView: View {
             }
             .padding(20)
             .background(Color.aquaBackground)
-            .navigationTitle("Chỉnh sửa đội")
+            .navigationTitle(languageManager.localize("Edit Team"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -375,7 +369,7 @@ struct RescuerTeamView: View {
                         .padding(.horizontal, 20)
                         .padding(.vertical, 13)
                 } else {
-                    Text("Mời")
+                    Text(languageManager.localize("Invite"))
                         .font(.caption)
                         .fontWeight(.bold)
                         .foregroundColor(.white)
@@ -392,7 +386,7 @@ struct RescuerTeamView: View {
 
     private var pendingInvitesSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Lời mời đã gửi")
+            Text(languageManager.localize("Sent Invites"))
                 .font(.caption)
                 .fontWeight(.semibold)
                 .foregroundColor(.aquaSubtitle)
@@ -415,7 +409,7 @@ struct RescuerTeamView: View {
                             .font(.caption2).foregroundColor(.aquaSubtitle)
                     }
                     Spacer()
-                    Text("Đang chờ")
+                    Text(languageManager.localize("Awaiting reply"))
                         .font(.system(size: 9, weight: .semibold))
                         .foregroundColor(.orange)
                         .padding(.horizontal, 8)
@@ -433,7 +427,7 @@ struct RescuerTeamView: View {
 
     private var memberListSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Thành viên")
+            Text(languageManager.localize("Members"))
                 .font(.headline)
                 .foregroundColor(.aquaNavy)
                 .padding(.horizontal, 20)
@@ -469,12 +463,12 @@ struct RescuerTeamView: View {
                         if viewModel.myRole == "leader" && member.memberRole != "leader" {
                             Menu {
                                 if member.memberRole == "member" {
-                                    Button("Thăng cấp") { viewModel.promoteMember(member) }
+                                    Button(languageManager.localize("Promote")) { viewModel.promoteMember(member) }
                                 }
                                 if member.memberRole == "co_leader" {
-                                    Button("Giáng cấp") { viewModel.demoteMember(member) }
+                                    Button(languageManager.localize("Demote")) { viewModel.demoteMember(member) }
                                 }
-                                Button("Xóa khỏi nhóm", role: .destructive) { viewModel.removeMember(member) }
+                                Button(languageManager.localize("Remove from team"), role: .destructive) { viewModel.removeMember(member) }
                             } label: {
                                 Image(systemName: "ellipsis")
                                     .font(.system(size: 14))
@@ -506,7 +500,7 @@ struct RescuerTeamView: View {
             if viewModel.allRescuers.isEmpty {
                 VStack(spacing: 12) {
                     ProgressView()
-                    Text("Đang tải danh sách...")
+                    Text(languageManager.localize("Loading..."))
                         .font(.caption)
                         .foregroundColor(.aquaSubtitle)
                 }
@@ -531,7 +525,7 @@ struct RescuerTeamView: View {
                         Spacer()
 
                         if rescuer.hasActiveGroup {
-                            Text("Đã có đội")
+                            Text(languageManager.localize("In a team"))
                                 .font(.system(size: 10, weight: .semibold))
                                 .foregroundColor(.secondary)
                                 .padding(.horizontal, 8)
@@ -539,7 +533,7 @@ struct RescuerTeamView: View {
                                 .background(Color.secondary.opacity(0.1))
                                 .cornerRadius(6)
                         } else if rescuer.hasPendingInviteFromMe {
-                            Text("Đã mời")
+                            Text(languageManager.localize("Invited"))
                                 .font(.system(size: 10, weight: .semibold))
                                 .foregroundColor(.secondary)
                                 .padding(.horizontal, 8)
@@ -550,7 +544,7 @@ struct RescuerTeamView: View {
                             Button(action: {
                                 viewModel.inviteByPhone(rescuer.phoneNumber)
                             }) {
-                                Text("Mời")
+                                Text(languageManager.localize("Invite"))
                                     .font(.system(size: 10, weight: .bold))
                                     .foregroundColor(.white)
                                     .padding(.horizontal, 14)
@@ -588,7 +582,7 @@ struct RescuerTeamView: View {
                     Image(systemName: "envelope.open.fill")
                         .font(.system(size: 36))
                         .foregroundColor(.aquaSubtitle.opacity(0.4))
-                    Text("Không có lời mời nào")
+                    Text(languageManager.localize("No invites"))
                         .font(.subheadline)
                         .foregroundColor(.aquaSubtitle)
                 }
@@ -603,7 +597,7 @@ struct RescuerTeamView: View {
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(invite.group.name).font(.subheadline).fontWeight(.bold).foregroundColor(.aquaNavy)
-                                Text("Người mời: \(invite.inviter.displayName)").font(.caption).foregroundColor(.aquaSubtitle)
+                                Text("\(languageManager.localize("Invited by")): \(invite.inviter.displayName)").font(.caption).foregroundColor(.aquaSubtitle)
                             }
                             Spacer()
                         }
@@ -612,7 +606,7 @@ struct RescuerTeamView: View {
                             Button(action: {
                                 viewModel.acceptInvite(invite)
                             }) {
-                                Text("Chấp nhận")
+                                Text(languageManager.localize("Accept"))
                                     .font(.caption)
                                     .fontWeight(.bold)
                                     .foregroundColor(.white)
@@ -626,7 +620,7 @@ struct RescuerTeamView: View {
                             Button(action: {
                                 viewModel.declineInvite(invite)
                             }) {
-                                Text("Từ chối")
+                                Text(languageManager.localize("Decline"))
                                     .font(.caption)
                                     .fontWeight(.bold)
                                     .foregroundColor(.red)
@@ -656,9 +650,9 @@ struct RescuerTeamView: View {
 
     private func roleLabel(_ role: String) -> String {
         switch role {
-        case "leader": return "Đội trưởng"
-        case "co_leader": return "Phó đội"
-        default: return "Thành viên"
+        case "leader": return languageManager.localize("Leader")
+        case "co_leader": return languageManager.localize("Co-leader")
+        default: return languageManager.localize("Member")
         }
     }
 

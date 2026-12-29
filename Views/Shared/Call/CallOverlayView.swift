@@ -88,11 +88,11 @@ struct CallOverlayView: View {
 
     private var statusText: String {
         switch call.phase {
-        case .outgoing:   return "Đang gọi…"
-        case .incoming:   return "Cuộc gọi thoại đến"
-        case .connecting: return "Đang kết nối…"
+        case .outgoing:   return "Calling…".localized
+        case .incoming:   return "Incoming voice call".localized
+        case .connecting: return "Connecting…".localized
         case .active:     return durationText
-        case .ended:      return call.endReason?.message ?? "Cuộc gọi đã kết thúc"
+        case .ended:      return call.endReason?.message ?? "Call ended".localized
         case .idle:       return ""
         }
     }
@@ -113,12 +113,12 @@ struct CallOverlayView: View {
         switch call.phase {
         case .incoming:
             HStack(spacing: 72) {
-                CircleButton(icon: "phone.down.fill", tint: .red, label: "Từ chối") { call.reject() }
-                CircleButton(icon: "phone.fill", tint: .green, label: "Nhận") { call.accept() }
+                CircleButton(icon: "phone.down.fill", tint: .red, label: "Decline".localized) { call.reject() }
+                CircleButton(icon: "phone.fill", tint: .green, label: "Answer".localized) { call.accept() }
             }
 
         case .outgoing:
-            CircleButton(icon: "phone.down.fill", tint: .red, label: "Huỷ") { call.cancel() }
+            CircleButton(icon: "phone.down.fill", tint: .red, label: "Cancel".localized) { call.cancel() }
 
         case .connecting, .active:
             VStack(spacing: 28) {
@@ -126,17 +126,17 @@ struct CallOverlayView: View {
                     CircleButton(icon: call.isMuted ? "mic.slash.fill" : "mic.fill",
                                  tint: call.isMuted ? .white : .white.opacity(0.25),
                                  iconColor: call.isMuted ? .black : .white,
-                                 label: call.isMuted ? "Bật mic" : "Tắt mic") {
+                                 label: call.isMuted ? "Unmute".localized : "Mute".localized) {
                         call.toggleMute()
                     }
                     CircleButton(icon: "speaker.wave.3.fill",
                                  tint: call.isSpeaker ? .white : .white.opacity(0.25),
                                  iconColor: call.isSpeaker ? .black : .white,
-                                 label: "Loa ngoài") {
+                                 label: "Speaker".localized) {
                         call.toggleSpeaker()
                     }
                 }
-                CircleButton(icon: "phone.down.fill", tint: .red, label: "Kết thúc") { call.hangup() }
+                CircleButton(icon: "phone.down.fill", tint: .red, label: "End".localized) { call.hangup() }
             }
 
         case .ended, .idle:

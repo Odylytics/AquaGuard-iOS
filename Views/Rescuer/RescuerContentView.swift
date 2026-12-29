@@ -21,31 +21,31 @@ struct RescuerContentView: View {
         TabView(selection: $selectedTab) {
             FloodMapView(locationService: locationService)
                 .tabItem {
-                    Label(languageManager.localize("Bản đồ"), systemImage: "map.fill")
+                    Label(languageManager.localize("Map"), systemImage: "map.fill")
                 }
                 .tag(0)
 
             RescuerRequestsView()
                 .tabItem {
-                    Label(languageManager.localize("Yêu cầu"), systemImage: "light.beacon.max.fill")
+                    Label(languageManager.localize("Requests"), systemImage: "light.beacon.max.fill")
                 }
                 .tag(1)
 
             RescuerDashboardView()
                 .tabItem {
-                    Label(languageManager.localize("Nhiệm vụ"), systemImage: "doc.text.fill")
+                    Label(languageManager.localize("Missions"), systemImage: "doc.text.fill")
                 }
                 .tag(2)
 
             RescuerTeamView()
                 .tabItem {
-                    Label(languageManager.localize("Đội"), systemImage: "person.3.fill")
+                    Label(languageManager.localize("Team"), systemImage: "person.3.fill")
                 }
                 .tag(3)
 
             SettingsView()
                 .tabItem {
-                    Label(languageManager.localize("Cài đặt"), systemImage: "gear")
+                    Label(languageManager.localize("Settings"), systemImage: "gear")
                 }
                 .tag(4)
         }

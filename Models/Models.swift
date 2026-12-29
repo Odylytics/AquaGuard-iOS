@@ -252,10 +252,10 @@ struct EmergencyRequest: Identifiable {
 
     var timeAgoString: String {
         let interval = Date().timeIntervalSince(timestamp)
-        if interval < 60 { return "Just now" }
-        if interval < 3600 { return "\(Int(interval / 60)) min ago" }
-        if interval < 86400 { return "\(Int(interval / 3600))h ago" }
-        return "\(Int(interval / 86400))d ago"
+        if interval < 60 { return "Just now".localized }
+        if interval < 3600 { return "\(Int(interval / 60)) \("minutes ago".localized)" }
+        if interval < 86400 { return "\(Int(interval / 3600)) \("hours ago".localized)" }
+        return "\(Int(interval / 86400)) \("days ago".localized)"
     }
 }
 

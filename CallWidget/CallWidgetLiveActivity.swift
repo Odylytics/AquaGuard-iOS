@@ -20,7 +20,7 @@ struct CallWidgetLiveActivity: Widget {
                     .foregroundStyle(.green)
                     .font(.title3)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("AquaGuard — Cuộc gọi cứu hộ")
+                    Text(context.attributes.languageCode == "vi" ? "AquaGuard — Cuộc gọi cứu hộ" : "AquaGuard — Rescue call")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Text(context.attributes.peerName)
@@ -52,7 +52,7 @@ struct CallWidgetLiveActivity: Widget {
                         Text(context.attributes.peerName)
                             .font(.headline)
                             .lineLimit(1)
-                        Text("Đang trong cuộc gọi")
+                        Text(context.attributes.languageCode == "vi" ? "Đang trong cuộc gọi" : "On a call")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }

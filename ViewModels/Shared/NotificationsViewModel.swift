@@ -142,6 +142,7 @@ extension APINotification {
         guard let date = Self.parseDate(createdAt) else { return "" }
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .short
+        formatter.locale = Locale(identifier: UserDefaults.standard.string(forKey: "app_language") ?? "en")
         return formatter.localizedString(for: date, relativeTo: Date())
     }
 

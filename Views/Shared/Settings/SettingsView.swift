@@ -53,15 +53,15 @@ struct SettingsView: View {
     }
 
     enum Gender: String, CaseIterable {
-        case male = "Nam"
-        case female = "Nữ"
-        case other = "Khác"
+        case male = "Male"
+        case female = "Female"
+        case other = "Other"
     }
 
     // MARK: - Computed
 
     private var userRole: String {
-        TokenManager.shared.currentUser?.role.capitalized ?? "Citizen"
+        languageManager.localize(TokenManager.shared.currentUser?.role.capitalized ?? "Citizen")
     }
 
     private var displayPhone: String {
@@ -351,7 +351,7 @@ struct SettingsView: View {
                 ForEach(Gender.allCases, id: \.self) { gender in
                     Button(action: { selectedGender = gender }) {
                         HStack {
-                            Text(gender.rawValue)
+                            Text(languageManager.localize(gender.rawValue))
                             if selectedGender == gender {
                                 Image(systemName: "checkmark")
                             }
@@ -360,7 +360,7 @@ struct SettingsView: View {
                 }
             } label: {
                 HStack {
-                    Text(selectedGender.rawValue)
+                    Text(languageManager.localize(selectedGender.rawValue))
                         .font(.subheadline)
                         .foregroundColor(.aquaNavy)
                     Spacer()
@@ -856,7 +856,7 @@ struct SettingsView: View {
         case .notDetermined:
             effectiveLocationService.requestPermission()
         case .restricted, .denied:
-            address = "Location permission denied"
+            gpsCoordinates = languageManager.localize("Location permission denied")
             isDetectingLocation = false
             return
         default:
@@ -901,7 +901,7 @@ struct SettingsView: View {
                             address = fullParts.joined(separator: ", ")
                         }
                     } else {
-                        address = "Unable to resolve address"
+                        gpsCoordinates = languageManager.localize("Unable to resolve address")
                     }
                     isDetectingLocation = false
                 }

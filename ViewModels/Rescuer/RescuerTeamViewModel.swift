@@ -112,7 +112,7 @@ class RescuerTeamViewModel: ObservableObject {
                     self.groupData = data
                 }
                 self.isActioning = false
-                self.successMessage = "Đã tạo đội thành công"
+                self.successMessage = "Team created"
             } catch {
                 print("[TeamVM] ❌ createTeam: \(error)")
                 self.errorMessage = error.localizedDescription
@@ -140,7 +140,7 @@ class RescuerTeamViewModel: ObservableObject {
                     self.groupData = data
                 }
                 self.isActioning = false
-                self.successMessage = "Đã cập nhật thông tin đội"
+                self.successMessage = "Team details updated"
             } catch {
                 print("[TeamVM] ❌ updateGroup: \(error)")
                 self.errorMessage = error.localizedDescription
@@ -163,7 +163,7 @@ class RescuerTeamViewModel: ObservableObject {
                     self.groupData = data
                 }
                 self.isActioning = false
-                self.successMessage = "Đã gửi lời mời"
+                self.successMessage = "Invite sent"
             } catch {
                 print("[TeamVM] ❌ invite: \(error)")
                 self.errorMessage = error.localizedDescription
@@ -184,7 +184,7 @@ class RescuerTeamViewModel: ObservableObject {
                     self.groupData = data
                 }
                 self.isActioning = false
-                self.successMessage = "Đã chấp nhận lời mời"
+                self.successMessage = "Invite accepted"
             } catch {
                 print("[TeamVM] ❌ acceptInvite: \(error)")
                 self.errorMessage = error.localizedDescription
@@ -205,7 +205,7 @@ class RescuerTeamViewModel: ObservableObject {
                     self.groupData = data
                 }
                 self.isActioning = false
-                self.successMessage = "Đã từ chối lời mời"
+                self.successMessage = "Invite declined"
             } catch {
                 print("[TeamVM] ❌ declineInvite: \(error)")
                 self.errorMessage = error.localizedDescription
@@ -228,7 +228,7 @@ class RescuerTeamViewModel: ObservableObject {
                     self.groupData = data
                 }
                 self.isActioning = false
-                self.successMessage = "Đã thăng cấp"
+                self.successMessage = "Member promoted"
             } catch {
                 print("[TeamVM] ❌ promote: \(error)")
                 self.errorMessage = error.localizedDescription
@@ -251,7 +251,7 @@ class RescuerTeamViewModel: ObservableObject {
                     self.groupData = data
                 }
                 self.isActioning = false
-                self.successMessage = "Đã giáng cấp"
+                self.successMessage = "Member demoted"
             } catch {
                 print("[TeamVM] ❌ demote: \(error)")
                 self.errorMessage = error.localizedDescription
@@ -273,7 +273,7 @@ class RescuerTeamViewModel: ObservableObject {
                     self.groupData = data
                 }
                 self.isActioning = false
-                self.successMessage = "Đã xóa thành viên"
+                self.successMessage = "Member removed"
             } catch {
                 print("[TeamVM] ❌ remove: \(error)")
                 self.errorMessage = error.localizedDescription
@@ -295,7 +295,7 @@ class RescuerTeamViewModel: ObservableObject {
                     self.groupData = data
                 }
                 self.isActioning = false
-                self.successMessage = "Đã rời nhóm"
+                self.successMessage = "You left the team"
             } catch {
                 print("[TeamVM] ❌ leave: \(error)")
                 self.errorMessage = error.localizedDescription
@@ -317,7 +317,7 @@ class RescuerTeamViewModel: ObservableObject {
                     self.groupData = data
                 }
                 self.isActioning = false
-                self.successMessage = "Đã giải tán đội"
+                self.successMessage = "Team disbanded"
             } catch {
                 print("[TeamVM] ❌ disband: \(error)")
                 self.errorMessage = error.localizedDescription

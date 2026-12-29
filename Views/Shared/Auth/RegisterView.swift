@@ -213,7 +213,7 @@ struct RegisterView: View {
                 title: Text(viewModel.alertIsSuccess
                     ? languageManager.localize("Success")
                     : languageManager.localize("Error")),
-                message: Text(viewModel.alertMessage),
+                message: Text(languageManager.localize(viewModel.alertMessage)),
                 dismissButton: .default(Text(languageManager.localize("OK"))) {
                     if viewModel.alertIsSuccess { dismiss() }
                 }

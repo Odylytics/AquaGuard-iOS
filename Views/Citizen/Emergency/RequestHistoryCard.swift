@@ -38,7 +38,7 @@ struct RequestHistoryCard: View {
                 HStack(spacing: 4) {
                     Image(systemName: request.status.icon)
                         .font(.caption2)
-                    Text(request.status.displayName)
+                    Text(request.status.displayName.localized)
                         .font(.caption)
                         .fontWeight(.medium)
                 }
@@ -113,7 +113,7 @@ struct RequestHistoryCard: View {
                             ? "bolt.fill" : "doc.text.fill"
                     )
                     .font(.system(size: 8))
-                    Text(request.requestType == .quickSOS ? "Quick SOS" : "Detailed")
+                    Text(request.requestType == .quickSOS ? "Quick SOS".localized : "Detailed".localized)
                         .font(.system(size: 10, weight: .medium))
                 }
                 .foregroundColor(
@@ -145,7 +145,7 @@ struct RequestHistoryCard: View {
                 HStack(spacing: 6) {
                     Image(systemName: "location.viewfinder")
                         .font(.caption2)
-                    Text("Tap to track rescuer")
+                    Text("Tap to track rescuer".localized)
                         .font(.caption2)
                         .fontWeight(.medium)
                 }
@@ -205,7 +205,7 @@ private struct FullscreenImageView: View {
                         Image(systemName: "photo.fill")
                             .font(.largeTitle)
                             .foregroundColor(.gray)
-                        Text("Không tải được ảnh")
+                        Text("Could not load photo".localized)
                             .foregroundColor(.gray)
                     }
                 @unknown default:

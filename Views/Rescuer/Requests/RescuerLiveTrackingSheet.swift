@@ -56,8 +56,8 @@ struct RescuerLiveTrackingSheet: View {
 
     // Computed from real route data
     private var distanceText: String {
-        if isArrived { return "Đã đến nơi" }
-        guard let route = route else { return "~1.2 km" }
+        if isArrived { return languageManager.localize("Arrived") }
+        guard let route = route else { return "—" }
         let km = route.distance / 1000
         if km < 1 {
             return String(format: "%.0f m", route.distance)
@@ -66,11 +66,11 @@ struct RescuerLiveTrackingSheet: View {
     }
 
     private var etaText: String {
-        if isArrived { return "0 min" }
-        guard let route = route else { return "~8 min" }
+        if isArrived { return "0 \(languageManager.localize("min"))" }
+        guard let route = route else { return "—" }
         let minutes = Int(route.expectedTravelTime / 60)
-        if minutes < 1 { return "<1 min" }
-        return "~\(minutes) min"
+        if minutes < 1 { return "<1 \(languageManager.localize("min"))" }
+        return "~\(minutes) \(languageManager.localize("min"))"
     }
 
     init(request: SosRequest) {
@@ -99,7 +99,7 @@ struct RescuerLiveTrackingSheet: View {
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: "phone.fill")
-                Text("Gọi người dân")
+                Text(languageManager.localize("Call citizen"))
                     .fontWeight(.semibold)
             }
             .frame(maxWidth: .infinity)
@@ -127,7 +127,7 @@ struct RescuerLiveTrackingSheet: View {
 
                         // Citizen (victim) pin — red
                         Annotation(
-                            "Nạn nhân",
+                            languageManager.localize("Citizen"),
                             coordinate: citizenCoord
                         ) {
                             VStack(spacing: 0) {
@@ -141,7 +141,7 @@ struct RescuerLiveTrackingSheet: View {
 
                         // Rescuer pin — teal
                         Annotation(
-                            "Bạn (Rescuer)",
+                            languageManager.localize("You"),
                             coordinate: rescuerCoord
                         ) {
                             VStack(spacing: 0) {
@@ -164,7 +164,7 @@ struct RescuerLiveTrackingSheet: View {
                         HStack(spacing: 6) {
                             ProgressView()
                                 .scaleEffect(0.7)
-                            Text("Đang tải lộ trình...")
+                            Text(languageManager.localize("Loading route..."))
                                 .font(.caption2)
                                 .foregroundColor(.aquaSubtitle)
                         }
@@ -180,11 +180,11 @@ struct RescuerLiveTrackingSheet: View {
                 requestInfoBar
             }
             .background(Color.aquaBackground)
-            .navigationTitle("Live Tracking")
+            .navigationTitle(languageManager.localize("Live Tracking"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") {
+                    Button(languageManager.localize("Done")) {
                         dismiss()
                     }
                     .foregroundColor(.aquaPrimary)
@@ -285,10 +285,10 @@ struct RescuerLiveTrackingSheet: View {
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("Đang theo dõi")
+                Text(languageManager.localize("Tracking"))
                     .font(.headline)
                     .foregroundColor(.aquaNavy)
-                Text("Đang trên đường đến vị trí nạn nhân")
+                Text(languageManager.localize("On the way to the person in need"))
                     .font(.caption)
                     .foregroundColor(.aquaPrimary)
             }
@@ -331,7 +331,7 @@ struct RescuerLiveTrackingSheet: View {
                     Image(systemName: "figure.wave")
                         .font(.system(size: 14))
                         .foregroundColor(.aquaPrimary)
-                    Text("Rescuer")
+                    Text(languageManager.localize("You"))
                         .font(.system(size: 8, weight: .semibold))
                         .foregroundColor(.aquaSubtitle)
                 }
@@ -355,7 +355,7 @@ struct RescuerLiveTrackingSheet: View {
                     Image(systemName: "person.circle.fill")
                         .font(.system(size: 14))
                         .foregroundColor(.red)
-                    Text("Citizen")
+                    Text(languageManager.localize("Citizen"))
                         .font(.system(size: 8, weight: .semibold))
                         .foregroundColor(.aquaSubtitle)
                 }
@@ -364,7 +364,7 @@ struct RescuerLiveTrackingSheet: View {
 
                 // ETA from real route
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text("ETA")
+                    Text(languageManager.localize("ETA"))
                         .font(.system(size: 8, weight: .medium))
                         .foregroundColor(.aquaSubtitle)
                     Text(etaText)
@@ -384,7 +384,7 @@ struct RescuerLiveTrackingSheet: View {
                         .font(.subheadline)
                         .fontWeight(.semibold)
                         .foregroundColor(.aquaNavy)
-                    Text(request.location ?? "Unknown location")
+                    Text(request.location ?? languageManager.localize("Location unavailable"))
                         .font(.caption)
                         .foregroundColor(.aquaSubtitle)
                         .lineLimit(1)

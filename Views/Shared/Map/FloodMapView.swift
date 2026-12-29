@@ -197,16 +197,16 @@ struct FloodMapView: View {
             if viewModel.mapMode == .apple && viewModel.showFloodZones {
                 VStack {
                     HStack(spacing: 12) {
-                        Label("Safe", systemImage: "circle.fill")
+                        Label("Low".localized, systemImage: "circle.fill")
                             .foregroundColor(.aquaSafe)
                             .font(.caption)
-                        Label("Moderate", systemImage: "circle.fill")
+                        Label("Moderate".localized, systemImage: "circle.fill")
                             .foregroundColor(.aquaWarning)
                             .font(.caption)
-                        Label("Severe", systemImage: "circle.fill")
+                        Label("Severe".localized, systemImage: "circle.fill")
                             .foregroundColor(.aquaDanger)
                             .font(.caption)
-                        Label("Critical", systemImage: "circle.fill")
+                        Label("Critical".localized, systemImage: "circle.fill")
                             .foregroundColor(.aquaCritical)
                             .font(.caption)
                     }
@@ -350,7 +350,7 @@ struct FamilyMemberMapSheet: View {
                         Image(systemName: member.status.icon)
                             .font(.system(size: 12))
                             .foregroundColor(member.status.color)
-                        Text(member.status.rawValue)
+                        Text(member.status.rawValue.localized)
                             .font(.subheadline)
                             .fontWeight(.medium)
                             .foregroundColor(member.status.color)
@@ -419,7 +419,7 @@ struct FamilyMemberMapSheet: View {
             }) {
                 HStack {
                     Image(systemName: "phone.fill")
-                    Text("Call")
+                    Text("Call".localized)
                 }
                 .font(.headline)
                 .foregroundColor(.white)
@@ -451,13 +451,13 @@ struct ZoneDetailSheet: View {
 
             HStack(spacing: 40) {
                 VStack {
-                    Text("Severity").font(.caption).foregroundColor(.gray)
-                    Text(zone.severity.rawValue.capitalized).font(.headline).foregroundColor(
+                    Text("Severity".localized).font(.caption).foregroundColor(.gray)
+                    Text(zone.severity.rawValue.capitalized.localized).font(.headline).foregroundColor(
                         zone.severity.color)
                 }
                 Divider().frame(height: 40)
                 VStack {
-                    Text("Water Level").font(.caption).foregroundColor(.gray)
+                    Text("Water Level".localized).font(.caption).foregroundColor(.gray)
                     Text("\(String(format: "%.1f", zone.waterLevel))m").font(.headline)
                         .foregroundColor(.aquaNavy)
                 }
@@ -472,7 +472,7 @@ struct ZoneDetailSheet: View {
             }) {
                 HStack {
                     Image(systemName: "arrow.triangle.turn.up.right.diamond.fill")
-                    Text("Show Route")
+                    Text("Show Route".localized)
                 }
                 .font(.headline)
                 .foregroundColor(.white)

@@ -76,7 +76,7 @@ struct SosSortFilterSheet: View {
                             selectedGenders.removeAll()
                             selectedCities.removeAll()
                         }) {
-                            Text("Xóa bộ lọc")
+                            Text("Clear filters".localized)
                                 .font(.subheadline)
                                 .fontWeight(.bold)
                                 .foregroundColor(.aquaSubtitle)
@@ -90,11 +90,11 @@ struct SosSortFilterSheet: View {
                 .padding(20)
             }
             .background(Color.aquaBackground)
-            .navigationTitle("Sắp xếp & Lọc")
+            .navigationTitle("Sort & Filter".localized)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Xong") { dismiss() }
+                    Button("Done".localized) { dismiss() }
                         .fontWeight(.semibold)
                         .foregroundColor(.aquaPrimary)
                 }
@@ -107,7 +107,7 @@ struct SosSortFilterSheet: View {
 
     private var sortSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader("SẮP XẾP")
+            sectionHeader("SORT BY".localized)
             VStack(spacing: 2) {
                 ForEach(SosSortKey.allCases) { key in
                     Button(action: { sortKey = key }) {
@@ -135,7 +135,7 @@ struct SosSortFilterSheet: View {
 
     private var ageGroupSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader("NHÓM TUỔI")
+            sectionHeader("AGE GROUP".localized)
             pillsGrid(
                 items: sosAgeGroups.map { ($0.key, $0.label) },
                 selected: $selectedAgeGroups
@@ -145,7 +145,7 @@ struct SosSortFilterSheet: View {
 
     private var genderSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader("GIỚI TÍNH")
+            sectionHeader("GENDER".localized)
             pillsGrid(
                 items: SosGenderFilter.allCases.map { ($0.rawValue, $0.label) },
                 selected: $selectedGenders
@@ -155,7 +155,7 @@ struct SosSortFilterSheet: View {
 
     private var citySection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader("THÀNH PHỐ")
+            sectionHeader("CITY".localized)
             pillsGrid(
                 items: cityOptions.map { ($0, $0) },
                 selected: $selectedCities

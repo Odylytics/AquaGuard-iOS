@@ -61,10 +61,10 @@ struct FamilyMember: Identifiable, Hashable {
 
     var lastSeenString: String {
         let interval = Date().timeIntervalSince(lastSeen)
-        if interval < 60 { return "Vừa xong" }
-        if interval < 3600 { return "\(Int(interval / 60)) phút trước" }
-        if interval < 86400 { return "\(Int(interval / 3600)) giờ trước" }
-        return "\(Int(interval / 86400)) ngày trước"
+        if interval < 60 { return "Just now".localized }
+        if interval < 3600 { return "\(Int(interval / 60)) \("minutes ago".localized)" }
+        if interval < 86400 { return "\(Int(interval / 3600)) \("hours ago".localized)" }
+        return "\(Int(interval / 86400)) \("days ago".localized)"
     }
 
     /// Short display name (relationship only, e.g. "Mẹ", "Ba")

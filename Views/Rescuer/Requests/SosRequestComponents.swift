@@ -21,7 +21,7 @@ struct SosPhotoCarousel: View {
                 HStack(spacing: 6) {
                     Image(systemName: "photo.on.rectangle.angled")
                         .font(.system(size: 12))
-                    Text("Hình ảnh (\(imageURLs.count))")
+                    Text("\("Photos".localized) (\(imageURLs.count))")
                         .font(.caption)
                         .fontWeight(.semibold)
                 }
@@ -103,7 +103,7 @@ private struct SosFullscreenImageView: View {
                         Image(systemName: "photo.fill")
                             .font(.largeTitle)
                             .foregroundColor(.gray)
-                        Text("Không tải được ảnh")
+                        Text("Could not load photo".localized)
                             .foregroundColor(.gray)
                     }
                 @unknown default:

@@ -34,7 +34,7 @@ struct WeatherLayerPanel: View {
                 HStack(spacing: 6) {
                     Image(systemName: "eye.slash")
                         .font(.caption2)
-                    Text("Hide")
+                    Text("Hide".localized)
                         .font(.caption2)
                         .fontWeight(.medium)
                 }
@@ -71,7 +71,7 @@ struct WeatherLayerPanel: View {
                     .foregroundColor(selectedLayer == layer ? .aquaPrimary : .white.opacity(0.6))
                     .frame(width: 18)
 
-                Text(layer.displayName)
+                Text(layer.displayName.localized)
                     .font(.caption)
                     .fontWeight(selectedLayer == layer ? .semibold : .regular)
                     .foregroundColor(selectedLayer == layer ? .white : .white.opacity(0.75))

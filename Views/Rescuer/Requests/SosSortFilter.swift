@@ -22,11 +22,11 @@ enum SosSortKey: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .priority: return "Ưu tiên"
-        case .newest: return "Mới nhất"
-        case .oldest: return "Cũ nhất"
-        case .ageAsc: return "Tuổi: Thấp–Cao"
-        case .ageDesc: return "Tuổi: Cao–Thấp"
+        case .priority: return "Priority".localized
+        case .newest: return "Newest".localized
+        case .oldest: return "Oldest".localized
+        case .ageAsc: return "Age: low to high".localized
+        case .ageDesc: return "Age: high to low".localized
         }
     }
 }
@@ -57,9 +57,9 @@ enum SosGenderFilter: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .male: return "Nam"
-        case .female: return "Nữ"
-        case .other: return "Khác"
+        case .male: return "Male".localized
+        case .female: return "Female".localized
+        case .other: return "Other".localized
         }
     }
 }

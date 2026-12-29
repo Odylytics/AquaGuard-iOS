@@ -35,6 +35,7 @@ struct SosRequest: Identifiable {
         guard let date = Self.parseDate(createdAt) else { return "" }
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .short
+        formatter.locale = Locale(identifier: UserDefaults.standard.string(forKey: "app_language") ?? "en")
         return formatter.localizedString(for: date, relativeTo: Date())
     }
 
@@ -49,10 +50,10 @@ struct SosRequest: Identifiable {
     // Urgency display
     var urgencyLabel: String {
         switch urgency {
-        case "critical": return "Nguy cấp"
-        case "high": return "Cao"
-        case "medium": return "Trung bình"
-        default: return "Thấp"
+        case "critical": return "Urgency: critical".localized
+        case "high": return "High".localized
+        case "medium": return "Medium".localized
+        default: return "Low".localized
         }
     }
 
@@ -77,10 +78,11 @@ struct SosRequest: Identifiable {
     // Status display
     var statusLabel: String {
         switch status {
-        case "pending": return "Chờ xử lý"
-        case "assigned": return "Đã nhận"
-        case "in_progress": return "Đang cứu"
-        default: return "Hoàn thành"
+        case "pending": return "Pending".localized
+        case "assigned": return "Assigned".localized
+        case "in_progress": return "In Progress".localized
+        case "cancelled": return "Cancelled".localized
+        default: return "Completed".localized
         }
     }
 
@@ -89,6 +91,7 @@ struct SosRequest: Identifiable {
         case "pending": return .orange
         case "assigned": return .blue
         case "in_progress": return .aquaPrimary
+        case "cancelled": return .gray
         default: return .green
         }
     }
@@ -235,15 +238,15 @@ struct RescuerDashboardView: View {
                     .foregroundColor(.aquaPrimary)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Nhiệm vụ đội")
+                    Text(languageManager.localize("Team Missions"))
                         .font(.headline)
                         .foregroundColor(.aquaNavy)
                     if let teamName = viewModel.teamName {
-                        Text("Team: \(teamName)")
+                        Text("\(languageManager.localize("Team")): \(teamName)")
                             .font(.caption2)
                             .foregroundColor(.aquaSubtitle)
                     } else {
-                        Text("Chưa có nhiệm vụ nào được giao")
+                        Text(languageManager.localize("No missions assigned yet"))
                             .font(.caption2)
                             .foregroundColor(.aquaSubtitle)
                     }
@@ -259,9 +262,9 @@ struct RescuerDashboardView: View {
     private var tabFilter: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                filterPill(label: "Chờ bắt đầu", count: toStartMissions.count, tag: 0, color: .orange)
-                filterPill(label: "Đang thực hiện", count: inProgressMissions.count, tag: 1, color: .aquaPrimary)
-                filterPill(label: "Hoàn thành", count: completedMissions.count, tag: 2, color: .green)
+                filterPill(label: languageManager.localize("To Start"), count: toStartMissions.count, tag: 0, color: .orange)
+                filterPill(label: languageManager.localize("In Progress"), count: inProgressMissions.count, tag: 1, color: .aquaPrimary)
+                filterPill(label: languageManager.localize("Completed"), count: completedMissions.count, tag: 2, color: .green)
             }
             .padding(.horizontal, 16)
         }
@@ -314,7 +317,7 @@ struct RescuerDashboardView: View {
                     HStack(spacing: 3) {
                         Image(systemName: "play.circle.fill")
                             .font(.system(size: 9))
-                        Text("Chờ bắt đầu")
+                        Text(languageManager.localize("To Start"))
                             .font(.system(size: 9, weight: .bold))
                     }
                     .foregroundColor(.orange)
@@ -382,7 +385,7 @@ struct RescuerDashboardView: View {
                         SosStatusBadge(request: mission)
                     }
 
-                    Text(mission.createdAt)
+                    Text(mission.relativeTimeString)
                         .font(.caption)
                         .foregroundColor(.aquaSubtitle)
 
@@ -404,7 +407,7 @@ struct RescuerDashboardView: View {
                             Image(systemName: "person.3.fill")
                                 .font(.system(size: 16))
                                 .foregroundColor(.aquaPrimary)
-                            Text("Đội phụ trách: \(groupName)")
+                            Text("\(languageManager.localize("Assigned team")): \(groupName)")
                                 .font(.subheadline)
                                 .foregroundColor(.aquaNavy)
                         }
@@ -437,7 +440,7 @@ struct RescuerDashboardView: View {
                 .padding(20)
             }
             .background(Color.aquaBackground)
-            .navigationTitle("Chi tiết nhiệm vụ")
+            .navigationTitle(languageManager.localize("Mission Details"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -459,7 +462,7 @@ struct RescuerDashboardView: View {
             Button(action: {
                 viewModel.acceptRequest(mission)
                 activeSheet = nil
-                showToast("Đã bắt đầu nhiệm vụ ✓")
+                showToast(languageManager.localize("Mission started ✓"))
             }) {
                 HStack(spacing: 8) {
                     if viewModel.isActioning {
@@ -467,7 +470,7 @@ struct RescuerDashboardView: View {
                     } else {
                         Image(systemName: "play.fill")
                             .font(.system(size: 14, weight: .bold))
-                        Text("Bắt đầu nhiệm vụ")
+                        Text(languageManager.localize("Start mission"))
                             .font(.subheadline)
                             .fontWeight(.bold)
                     }
@@ -491,7 +494,7 @@ struct RescuerDashboardView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "location.fill")
                             .font(.system(size: 13))
-                        Text("Tracking")
+                        Text(languageManager.localize("Track"))
                             .font(.subheadline)
                             .fontWeight(.bold)
                     }
@@ -506,12 +509,12 @@ struct RescuerDashboardView: View {
                     Button(action: {
                         viewModel.completeRequest(mission)
                         activeSheet = nil
-                        showToast("Hoàn thành nhiệm vụ ✓")
+                        showToast(languageManager.localize("Mission completed ✓"))
                     }) {
                         HStack(spacing: 5) {
                             Image(systemName: "checkmark.circle.fill")
                                 .font(.system(size: 12))
-                            Text("Complete")
+                            Text(languageManager.localize("Complete"))
                                 .font(.caption)
                                 .fontWeight(.bold)
                         }
@@ -526,12 +529,12 @@ struct RescuerDashboardView: View {
                     Button(action: {
                         viewModel.cancelRequest(mission)
                         activeSheet = nil
-                        showToast("Đã huỷ nhiệm vụ")
+                        showToast(languageManager.localize("Mission cancelled"))
                     }) {
                         HStack(spacing: 5) {
                             Image(systemName: "xmark")
                                 .font(.system(size: 10, weight: .semibold))
-                            Text("Cancel")
+                            Text(languageManager.localize("Cancel mission"))
                                 .font(.caption)
                                 .fontWeight(.bold)
                         }
@@ -554,7 +557,7 @@ struct RescuerDashboardView: View {
             HStack(spacing: 8) {
                 Image(systemName: "checkmark.seal.fill")
                     .foregroundColor(.green)
-                Text("Nhiệm vụ đã hoàn thành")
+                Text(languageManager.localize("Mission completed"))
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .foregroundColor(.green)
@@ -573,7 +576,7 @@ struct RescuerDashboardView: View {
             Image(systemName: "checkmark.seal.fill")
                 .font(.system(size: 40))
                 .foregroundColor(.aquaSubtitle.opacity(0.4))
-            Text("Không có nhiệm vụ nào")
+            Text(languageManager.localize("No missions"))
                 .font(.subheadline)
                 .foregroundColor(.aquaSubtitle)
         }

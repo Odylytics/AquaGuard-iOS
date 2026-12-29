@@ -49,19 +49,19 @@ enum CallEndReason: Equatable {
     case unavailable(String)    // backend said the call can't proceed
     case failed                 // WebRTC connection failed
 
-    /// Vietnamese message shown on the ended screen.
+    /// Message shown on the ended screen.
     var message: String {
         switch self {
-        case .hangup:    return "Cuộc gọi đã kết thúc"
-        case .rejected:  return "Cuộc gọi bị từ chối"
-        case .cancelled: return "Đã huỷ cuộc gọi"
-        case .failed:    return "Kết nối thất bại"
+        case .hangup:    return "Call ended".localized
+        case .rejected:  return "Call declined".localized
+        case .cancelled: return "Call cancelled".localized
+        case .failed:    return "Connection failed".localized
         case .unavailable(let reason):
             switch reason {
-            case "offline":  return "Người nhận hiện không trực tuyến"
-            case "inactive": return "Chỉ gọi được khi ca cứu hộ đang diễn ra"
-            case "no_peer":  return "Chưa có người để gọi"
-            default:         return "Không thể kết nối cuộc gọi"
+            case "offline":  return "The other person is offline".localized
+            case "inactive": return "You can only call during an active rescue".localized
+            case "no_peer":  return "There is no one to call yet".localized
+            default:         return "Could not connect the call".localized
             }
         }
     }

@@ -76,7 +76,7 @@ struct FamilyView: View {
             .alert(languageManager.localize("Request Sent!"), isPresented: $showRequestSent) {
                 Button("OK") {}
             } message: {
-                Text(languageManager.localize("Your friend request has been sent. They will appear here once they accept."))
+                Text(languageManager.localize("Your request has been sent. They will appear here once they accept."))
             }
             .onAppear {
                 viewModel.fetchMembers()
@@ -394,7 +394,7 @@ struct FamilyMemberRow: View {
                     Image(systemName: member.status.icon)
                         .font(.system(size: 10))
                         .foregroundColor(member.status.color)
-                    Text(member.status.rawValue)
+                    Text(languageManager.localize(member.status.rawValue))
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(member.status.color)
                 }
@@ -559,7 +559,7 @@ struct AddFamilySheet: View {
                         Image(systemName: "person.slash.fill")
                             .font(.system(size: 30))
                             .foregroundColor(.secondary.opacity(0.4))
-                        Text(languageManager.localize("No user found"))
+                        Text(languageManager.localize(familyVM.searchError ?? "No user found"))
                             .font(.subheadline)
                             .foregroundColor(.secondary)
                     }
